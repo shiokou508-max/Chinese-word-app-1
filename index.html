@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK 3800 - 中国語単語学習</title>
+    <meta name="description" content="HSK 3800語を高速反復で覚える中国語単語学習アプリ">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- HOME VIEW -->
+        <div id="view-home" class="view active">
+            <div class="home-header">
+                <div class="home-logo">
+                    <span class="logo-icon">🍊</span>
+                    <h1>HSK 3800</h1>
+                </div>
+                <div class="home-streak" id="home-streak">
+                    <span class="streak-fire">🔥</span>
+                    <span class="streak-count" id="streak-count">0</span>
+                    <span class="streak-label">日連続</span>
+                </div>
+            </div>
+            <div class="user-title-bar">
+                <span id="user-title">🌱 中国語ビギナー</span>
+            </div>
+            <div class="home-mascot">
+                <div class="mascot-bubble" id="mascot-message">今日も頑張ろう！💪</div>
+                <div class="mascot-icon">🍊</div>
+            </div>
+            <div class="home-progress-card" id="home-progress-card">
+                <div class="progress-title" id="current-book-title">HSK 3800</div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-learned">0</span>
+                        <span class="stat-label">覚えた</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-words">0</span>
+                        <span class="stat-label">全単語</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="today-count">0</span>
+                        <span class="stat-label">今日</span>
+                    </div>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="home-progress-bar">
+                        <div class="progress-fill" id="home-progress-fill"></div>
+                    </div>
+                    <span class="progress-pct" id="home-progress-pct">0%</span>
+                </div>
+            </div>
+            <div class="home-actions">
+                <button class="action-btn action-unlearned" onclick="startQuickSession('unlearned')">
+                    <span class="action-icon">📖</span>
+                    <span class="action-text">未学習</span>
+                    <span class="action-count" id="count-unlearned">0</span>
+                </button>
+                <button class="action-btn action-review" onclick="startQuickSession('review')">
+                    <span class="action-icon">🔄</span>
+                    <span class="action-text">総復習</span>
+                    <span class="action-count" id="count-review">0</span>
+                </button>
+                <button class="action-btn action-weak" onclick="startQuickSession('weak')">
+                    <span class="action-icon">💪</span>
+                    <span class="action-text">苦手</span>
+                    <span class="action-count" id="count-weak">0</span>
+                </button>
+                <button class="action-btn action-due" onclick="startQuickSession('due')">
+                    <span class="action-icon">🧠</span>
+                    <span class="action-text">忘却曲線</span>
+                    <span class="action-count" id="count-due">0</span>
+                </button>
+            </div>
+            <div class="home-course-btn">
+                <button class="btn-select-course" onclick="showView('view-courses')">教材を選ぶ →</button>
+            </div>
+        </div>
+
+        <!-- COURSE SELECT VIEW -->
+        <div id="view-courses" class="view">
+            <div class="view-header">
+                <button class="btn-back" onclick="showView('view-home')">←</button>
+                <h2>教材一覧</h2>
+                <div class="spacer"></div>
+            </div>
+            <div class="courses-list" id="courses-list"></div>
+        </div>
+
+        <!-- SECTION SELECT VIEW -->
+        <div id="view-sections" class="view">
+            <div class="view-header">
+                <button class="btn-back" onclick="showView('view-courses')">←</button>
+                <h2 id="sections-title">Rank 1</h2>
+                <div class="spacer"></div>
+            </div>
+            <div class="sections-list" id="sections-list"></div>
+        </div>
+
+        <!-- MODE SELECT VIEW (now 5 modes) -->
+        <div id="view-mode" class="view">
+            <div class="view-header">
+                <button class="btn-back" onclick="goBackFromMode()">←</button>
+                <h2>学習モード</h2>
+                <div class="spacer"></div>
+            </div>
+            <div class="mode-info" id="mode-info"></div>
+            <div class="mode-options">
+                <button class="mode-btn mode-quiz" onclick="startMode('quiz')">
+                    <div class="mode-icon">📝</div>
+                    <div class="mode-details">
+                        <h3>4択テスト</h3>
+                        <p>中国語の意味を4つの選択肢から選ぶ</p>
+                    </div>
+                </button>
+                <button class="mode-btn mode-card" onclick="startMode('card')">
+                    <div class="mode-icon">🃏</div>
+                    <div class="mode-details">
+                        <h3>カードめくり</h3>
+                        <p>知ってる・わからないでカードを仕分け</p>
+                    </div>
+                </button>
+                <button class="mode-btn mode-listening" onclick="startMode('listening')">
+                    <div class="mode-icon">🔊</div>
+                    <div class="mode-details">
+                        <h3>リスニングテスト</h3>
+                        <p>音声を聞いて意味を選ぶ</p>
+                    </div>
+                </button>
+                <button class="mode-btn mode-ankisheet" onclick="startMode('ankisheet')">
+                    <div class="mode-icon">📋</div>
+                    <div class="mode-details">
+                        <h3>暗記シート</h3>
+                        <p>選択肢なし — 自分で想起してセルフ判定</p>
+                    </div>
+                </button>
+                <button class="mode-btn mode-jp2en" onclick="startMode('jp2en')">
+                    <div class="mode-icon">🇯🇵→🇨🇳</div>
+                    <div class="mode-details">
+                        <h3>日→中テスト</h3>
+                        <p>日本語を見て中国語を選ぶ</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ VIEW (serves all quiz modes) -->
+        <div id="view-quiz" class="view">
+            <div class="quiz-header">
+                <button class="btn-back quiz-exit" onclick="confirmExitQuiz()">✕</button>
+                <div class="quiz-progress">
+                    <span id="quiz-current">1</span> / <span id="quiz-total">10</span>
+                </div>
+                <span class="quiz-mode-label" id="quiz-mode-label"></span>
+                <div class="quiz-timer-bar">
+                    <div class="quiz-timer-fill" id="quiz-timer-fill"></div>
+                </div>
+            </div>
+            <div class="quiz-word-area">
+                <div class="quiz-word" id="quiz-word">word</div>
+                <div class="quiz-pinyin" id="quiz-pinyin"></div>
+                <button class="btn-speak" id="quiz-speak" onclick="speakCurrentWord()" aria-label="発音を聞く">🔊</button>
+            </div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <!-- Ankisheet reveal area -->
+            <div class="ankisheet-reveal-area" id="ankisheet-reveal-area" style="display:none;">
+                <div class="ankisheet-tap" id="ankisheet-tap">
+                    <span>👆</span>
+                    <span>タップして答えを確認</span>
+                </div>
+                <div class="ankisheet-answer" id="ankisheet-answer" style="display:none;"></div>
+                <div class="ankisheet-grade" id="ankisheet-grade" style="display:none;">
+                    <button class="ankisheet-btn ankisheet-didnt" id="ankisheet-didnt">✕ 覚えてない</button>
+                    <button class="ankisheet-btn ankisheet-knew" id="ankisheet-knew">○ 覚えた</button>
+                </div>
+            </div>
+            <div class="quiz-skip">
+                <button class="btn-skip" id="btn-skip" onclick="skipWord()">SKIP</button>
+            </div>
+        </div>
+
+        <!-- CARD FLIP VIEW -->
+        <div id="view-card" class="view">
+            <div class="card-header">
+                <button class="btn-back quiz-exit" onclick="confirmExitQuiz()">✕</button>
+                <div class="card-progress">
+                    <span id="card-current">1</span> / <span id="card-total">10</span>
+                </div>
+                <div class="card-remaining">
+                    残り: <span id="card-remaining-count">0</span>
+                </div>
+            </div>
+            <div class="card-area">
+                <div class="flip-card" id="flip-card" onclick="flipCard()">
+                    <div class="flip-card-inner" id="flip-card-inner">
+                        <div class="flip-card-front">
+                            <button class="btn-speak btn-speak-card" onclick="event.stopPropagation(); speakCardWord()" aria-label="発音を聞く">🔊</button>
+                            <div class="card-word" id="card-word">word</div>
+                            <div class="card-pinyin" id="card-pinyin"></div>
+                            <div class="card-hint">タップして意味を見る</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="card-pinyin card-pinyin-back" id="card-pinyin-back"></div>
+                            <div class="card-meaning" id="card-meaning">意味</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-actions" id="card-actions">
+                <button class="card-btn card-unknown" onclick="cardAnswer(false)">
+                    <span>✕</span>
+                    <span>わからない</span>
+                </button>
+                <button class="card-btn card-known" onclick="cardAnswer(true)">
+                    <span>○</span>
+                    <span>知ってる</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTS VIEW -->
+        <div id="view-results" class="view">
+            <div class="results-header">
+                <div class="results-mascot">🍊</div>
+                <div class="results-praise" id="results-praise">よくできました！</div>
+            </div>
+            <div class="results-score-ring">
+                <svg viewBox="0 0 120 120" class="score-ring-svg">
+                    <circle cx="60" cy="60" r="52" class="score-ring-bg" />
+                    <circle cx="60" cy="60" r="52" class="score-ring-fill" id="score-ring-fill" />
+                </svg>
+                <div class="score-text" id="score-text">0%</div>
+            </div>
+            <div class="results-stats">
+                <div class="result-stat">
+                    <span class="result-stat-num" id="result-correct">0</span>
+                    <span class="result-stat-label">正解</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-num" id="result-wrong">0</span>
+                    <span class="result-stat-label">不正解</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-num" id="result-time">0s</span>
+                    <span class="result-stat-label">学習時間</span>
+                </div>
+            </div>
+            <div class="results-word-list" id="results-word-list"></div>
+            <div class="results-actions">
+                <button class="result-btn btn-retry" onclick="retrySession()">もう一度</button>
+                <button class="result-btn btn-weak-review" onclick="reviewWeak()">苦手だけ復習</button>
+                <button class="result-btn btn-next" onclick="nextSection()">次のセクションへ</button>
+                <button class="result-btn btn-home" onclick="showView('view-home');updateHomeStats();">ホームへ戻る</button>
+            </div>
+        </div>
+
+        <!-- PLACEMENT TEST VIEW -->
+        <div id="view-placement" class="view">
+            <div class="placement-content">
+                <div class="placement-mascot">🍊</div>
+                <h2>はじめまして！</h2>
+                <p>まずはレベル診断テストで<br>あなたにぴったりの<br>スタート地点を見つけよう！</p>
+                <p class="placement-detail">各ランクから5問ずつ、計20問</p>
+                <button class="btn-placement-start" onclick="startPlacementTest()">診断テスト開始</button>
+                <button class="btn-placement-skip" onclick="skipPlacementTest()">スキップしてRank 1から始める</button>
+            </div>
+        </div>
+
+        <!-- LEARNING DATA VIEW -->
+        <div id="view-data" class="view">
+            <div class="view-header">
+                <button class="btn-back" onclick="showView('view-home')">←</button>
+                <h2>学習データ</h2>
+                <div class="spacer"></div>
+            </div>
+            <div class="data-title-card">
+                <span id="data-title">🌱 中国語ビギナー</span>
+            </div>
+            <div class="data-cards">
+                <div class="data-card streak-card">
+                    <div class="data-card-icon">🔥</div>
+                    <div class="data-card-value" id="data-streak">0</div>
+                    <div class="data-card-label">連続学習日数</div>
+                </div>
+                <div class="data-card words-card">
+                    <div class="data-card-icon">📚</div>
+                    <div class="data-card-value" id="data-total-learned">0</div>
+                    <div class="data-card-label">覚えた単語数</div>
+                </div>
+                <div class="data-card sessions-card">
+                    <div class="data-card-icon">📝</div>
+                    <div class="data-card-value" id="data-sessions">0</div>
+                    <div class="data-card-label">学習セッション</div>
+                </div>
+                <div class="data-card time-card">
+                    <div class="data-card-icon">⏱️</div>
+                    <div class="data-card-value" id="data-time">0分</div>
+                    <div class="data-card-label">総学習時間</div>
+                </div>
+            </div>
+            <div class="data-mastery-chart">
+                <h3>習熟度分布</h3>
+                <div class="mastery-bars" id="mastery-bars"></div>
+                <div class="mastery-legend">
+                    <span class="legend-item legend-perfect">🟢 完璧に覚えた</span>
+                    <span class="legend-item legend-almost">🔵 ほぼ覚えた</span>
+                    <span class="legend-item legend-vague">🟡 うろ覚え</span>
+                    <span class="legend-item legend-weak">🔴 苦手</span>
+                    <span class="legend-item legend-unlearned">⚪ 未学習</span>
+                </div>
+            </div>
+            <div class="data-weekly">
+                <h3>今週の学習</h3>
+                <div class="weekly-chart" id="weekly-chart"></div>
+            </div>
+        </div>
+
+        <!-- SETTINGS VIEW -->
+        <div id="view-settings" class="view">
+            <div class="view-header">
+                <button class="btn-back" onclick="showView('view-home')">←</button>
+                <h2>その他</h2>
+                <div class="spacer"></div>
+            </div>
+            <div class="settings-list">
+                <div class="settings-item" onclick="showView('view-mywords');renderMyWords();">
+                    <span>📓 My単語帳</span>
+                </div>
+                <div class="settings-item" onclick="startQuickSession('mywords')">
+                    <span>📓 My単語帳で学習</span>
+                </div>
+                <div class="settings-item" onclick="resetProgress()">
+                    <span>🗑️ 学習データをリセット</span>
+                </div>
+                <div class="settings-item info">
+                    <span>ℹ️ HSK 3800 中国語単語学習アプリ</span>
+                </div>
+                <div class="settings-item info">
+                    <span>📖 全4ランク / 約1700語収録</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MY WORDS VIEW -->
+        <div id="view-mywords" class="view">
+            <div class="view-header">
+                <button class="btn-back" onclick="showView('view-settings')">←</button>
+                <h2>My単語帳</h2>
+                <div class="spacer"></div>
+            </div>
+            <div class="mywords-form">
+                <input type="text" id="myword-input-en" placeholder="中国語 (例: 你好)">
+                <input type="text" id="myword-input-jp" placeholder="意味 (例: こんにちは)">
+                <button class="btn-add-word" onclick="addMyWordFromForm()">追加</button>
+            </div>
+            <div class="mywords-list" id="mywords-list"></div>
+        </div>
+
+        <!-- RANK UP TEST VIEW -->
+        <div id="view-rankup" class="view">
+            <div class="rankup-overlay" id="rankup-overlay">
+                <div class="rankup-content">
+                    <div class="rankup-mascot">🍊</div>
+                    <h2 id="rankup-title">ランクアップテスト</h2>
+                    <p id="rankup-desc">全問正解でクリア！</p>
+                    <button class="btn-rankup-start" id="btn-rankup-start" onclick="startRankUpTest()">テスト開始</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MILESTONE CELEBRATION OVERLAY -->
+        <div class="milestone-overlay" id="milestone-overlay" style="display:none;">
+            <div class="milestone-content">
+                <div class="milestone-mascot">🎉🍊🎉</div>
+                <h2>おめでとう！</h2>
+                <p><span id="milestone-count">0</span> 単語達成！</p>
+                <p id="milestone-title" class="milestone-title-text"></p>
+                <button class="btn-milestone-close" id="milestone-close">続ける</button>
+            </div>
+        </div>
+
+        <!-- BOTTOM TAB BAR -->
+        <nav class="tab-bar" id="tab-bar">
+            <button class="tab active" data-view="view-home" onclick="switchTab('view-home')">
+                <span class="tab-icon">📚</span>
+                <span class="tab-label">教材</span>
+            </button>
+            <button class="tab" data-view="view-data" onclick="switchTab('view-data')">
+                <span class="tab-icon">📊</span>
+                <span class="tab-label">学習データ</span>
+            </button>
+            <button class="tab" data-view="view-settings" onclick="switchTab('view-settings')">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-label">その他</span>
+            </button>
+        </nav>
+
+        <!-- CONFETTI -->
+        <div id="confetti-container"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
